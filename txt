@@ -1,0 +1,18 @@
+newclass/
+├── index.html              ← Login
+├── css/style.css           ← Estilos globais
+├── js/
+│   ├── data.js             ← Dados mockados
+│   ├── app.js              ← Shell, estado, helpers, navegação, persistência
+│   ├── agenda.js           ← Quadro Trello + calendário
+│   ├── views.js            ← Views compartilhadas (biblioteca, plantão, ID, entrada…)
+│   ├── student.js          ← Render das telas do aluno
+│   ├── teacher.js          ← Render das telas do professor
+│   ├── inst.js             ← Render das telas da instituição
+│   ├── family.js           ← Render das telas do responsável
+│   └── admin.js            ← Render das telas JOVEMODERNO
+├── student/   home, learn, community, agenda, perfil, sala, atvd, id
+├── teacher/   home, turmas, plan, connect, agenda, mais
+├── inst/      home, pessoas, estr, com, rel, adm
+├── family/    home, est, acomp, agenda, com, perfil
+└── admin/     home, insts, ops, fin, cfg

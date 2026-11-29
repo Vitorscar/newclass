@@ -1,0 +1,52 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Debug NEWCLASS</title>
+<style>body{font-family:monospace;padding:20px;background:#111;color:#0f0}pre{white-space:pre-wrap}</style></head>
+<body><h2>🔍 Diagnóstico NEWCLASS</h2><pre id="out">Testando...</pre>
+<script src="js/data.js"></script>
+<script src="js/schedule.js"></script>
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+<script src="js/agenda.js"></script>
+<script src="js/views.js"></script>
+<script src="js/student.js"></script>
+<script>
+const out=[];
+const check=(name,val)=>out.push(`${val===undefined?'❌':'✅'} ${name}: ${typeof val}`);
+try{
+  check('shell',shell);
+  check('renderView',renderView);
+  check('setPageRender',setPageRender);
+  check('redrawPage',redrawPage);
+  check('API',API);
+  check('NC_TODAY',NC_TODAY);
+  check('NOTICE_TYPES',NOTICE_TYPES);
+  check('D',D);
+  check('R',R);
+  check('studentHome',studentHome);
+  check('studentLearn',studentLearn);
+  check('studentSala',studentSala);
+  check('agendaT',agendaT);
+  check('miniQ',miniQ);
+  check('qr',qr);
+  check('API.getStudentHome',API.getStudentHome);
+  out.push('');
+  out.push('⏳ Testando studentHome()...');
+  document.getElementById('out').textContent=out.join('\n');
+  studentHome().then(html=>{
+    out.push('✅ studentHome() retornou HTML com '+html.length+' caracteres');
+    out.push('⏳ Testando API.getStudentHome()...');
+    document.getElementById('out').textContent=out.join('\n');
+    return API.getStudentHome();
+  }).then(data=>{
+    out.push('✅ API.getStudentHome OK · schedule='+data.schedule.length+' notices='+data.notices.length);
+  }).catch(e=>{
+    out.push('❌ Erro: '+e.message);
+    out.push(e.stack);
+  }).finally(()=>{
+    document.getElementById('out').textContent=out.join('\n');
+  });
+}catch(e){
+  out.push('❌ ERRO FATAL: '+e.message);
+  out.push(e.stack);
+  document.getElementById('out').textContent=out.join('\n');
+}
+</script></body></html>
